@@ -64,6 +64,18 @@ class Settings:
     printer_usb_product: str | None = os.getenv("PRINTER_USB_PRODUCT")  # e.g. "0x0e15"
     printer_host: str | None = os.getenv("PRINTER_HOST")
 
+    # --- Backup / export ---------------------------------------------------
+    # Periodic consistent snapshot of the SQLite DB to an external support
+    # (USB key, mounted drive). Empty = disabled. Protects against SD-card loss.
+    backup_dir: str | None = os.getenv("BACKUP_DIR")
+    backup_interval_seconds: int = int(os.getenv("BACKUP_INTERVAL_SECONDS", "3600"))
+    backup_keep: int = int(os.getenv("BACKUP_KEEP", "48"))  # rolling snapshots kept
+
+    # --- Access control ----------------------------------------------------
+    # Optional shared token. Empty = OPEN (fine only on a trusted/closed wifi).
+    # When set, /api/* requires it (cookie set via /api/login, or X-Access-Token).
+    access_token: str | None = os.getenv("ACCESS_TOKEN") or None
+
     # --- Server ------------------------------------------------------------
     host: str = os.getenv("HOST", "0.0.0.0")
     port: int = int(os.getenv("PORT", "8000"))

@@ -92,6 +92,25 @@ dd { margin: 0; word-break: break-all; }
 
 footer { margin-top: 22px; text-align: center; }
 footer a { color: var(--accent); text-decoration: none; }
+footer .sep { color: var(--line); margin: 0 6px; }
+
+/* Access gate overlay (only shown when the server requires a token) */
+.gate {
+  position: fixed; inset: 0;
+  background: rgba(4, 12, 20, 0.86);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; z-index: 50;
+}
+.gate.hidden { display: none; }
+.gate-box {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 22px; width: 100%; max-width: 340px;
+  display: grid; gap: 12px; text-align: center;
+}
+.gate-box h2 { margin: 0; font-size: 1.2rem; }
+.gate-box p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.gate-error { color: var(--err) !important; }
+.gate-error.hidden { display: none; }
 .stats {
   display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
   margin-top: 12px; color: var(--muted); font-size: 0.9rem;

@@ -73,6 +73,28 @@ sync_attempts, last_error, created_at`
 `metadata_json` is the exact canonical bytes that `cert_hash` is computed over
 and that get pinned to IPFS — so anyone can recompute the hash and verify it.
 
+## Verifying a sample (integrity) — the one rule
+
+`cert_hash = SHA-256(` the exact stored `metadata_json` string, UTF-8 `)`.
+
+**Always verify by re-hashing the stored `metadata_json` bytes — never by
+reconstructing the object.** Reconstruction is unsafe because number formatting
+(`30` vs `30.0`) and unicode escaping (`é` vs `é`) differ across
+languages/serializers and would silently change the hash. `GET /api/verify/{uuid}`
+does exactly this and returns `{stored_hash, recomputed_hash, valid, metadata_json}`.
+
+## Backup & export (against SD-card loss)
+
+- `GET /api/export.csv` — download the whole dataset as CSV (manual copy to USB).
+- Set `BACKUP_DIR` to auto-write a consistent DB snapshot there every
+  `BACKUP_INTERVAL_SECONDS` (rolling `BACKUP_KEEP` copies). Off if unset.
+
+## Access control
+
+Off by default (open) — fine on a closed, trusted ship wifi. Set `ACCESS_TOKEN`
+to require a shared code: the browser asks for it once (`POST /api/login` sets a
+cookie), and `/api/*` rejects unauthenticated calls (`401`).
+
 ## Tests
 
 ```bash

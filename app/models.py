@@ -33,6 +33,10 @@ class SampleOut(BaseModel):
     qr_url: str
 
 
+class TokenIn(BaseModel):
+    token: str = Field(..., min_length=1, max_length=256)
+
+
 class SampleSummary(BaseModel):
     uuid: str
     cert_hash: str

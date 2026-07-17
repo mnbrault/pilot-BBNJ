@@ -5,6 +5,35 @@ const resultEl = document.getElementById("result");
 const submitBtn = document.getElementById("submit-btn");
 const statsLink = document.getElementById("stats-link");
 const statsEl = document.getElementById("stats");
+const gateEl = document.getElementById("gate");
+const gateForm = document.getElementById("gate-form");
+const gateToken = document.getElementById("gate-token");
+const gateError = document.getElementById("gate-error");
+
+// Auth gate — only appears if the server is running with an access token.
+// Cookies are set by /api/login and sent automatically on later requests
+// (fetch + QR <img>), so nothing else needs to carry the token.
+function showGate() {
+  gateEl.classList.remove("hidden");
+  gateToken.focus();
+}
+
+gateForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  gateError.classList.add("hidden");
+  try {
+    const r = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: gateToken.value }),
+    });
+    if (!r.ok) throw new Error("bad token");
+    gateEl.classList.add("hidden");
+    refreshStats();
+  } catch (_) {
+    gateError.classList.remove("hidden");
+  }
+});
 
 // Try to grab the browser's geolocation as a *secondary* source. The server
 // decides whether to use it (ALLOW_CLIENT_POSITION_FALLBACK). Never blocks.
@@ -41,6 +70,7 @@ form.addEventListener("submit", async (e) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    if (resp.status === 401) { showGate(); throw new Error("accès protégé"); }
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const data = await resp.json();
     showResult(data);
@@ -82,6 +112,7 @@ function showResult(d) {
 async function refreshStats() {
   try {
     const r = await fetch("/api/stats");
+    if (r.status === 401) { showGate(); return; }
     const s = await r.json();
     const c = s.counts;
     statsEl.innerHTML =

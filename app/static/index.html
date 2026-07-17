@@ -50,9 +50,21 @@
 
     <footer>
       <a href="#" id="stats-link">Voir le suivi</a>
+      <span class="sep">·</span>
+      <a href="/api/export.csv" id="export-link">Exporter (CSV)</a>
       <div id="stats" class="stats"></div>
     </footer>
   </main>
+
+  <div id="gate" class="gate hidden" aria-live="polite">
+    <form id="gate-form" class="gate-box">
+      <h2>Accès protégé</h2>
+      <p>Entre le code d'accès du bord.</p>
+      <input id="gate-token" type="password" autocomplete="off" placeholder="code d'accès" />
+      <button type="submit">Entrer</button>
+      <p id="gate-error" class="gate-error hidden">Code invalide.</p>
+    </form>
+  </div>
 
   <script src="/static/app.js"></script>
 </body>

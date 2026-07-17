@@ -123,3 +123,35 @@ def counts() -> dict[str, int]:
         "synced": rows.get("synced", 0),
         "error": rows.get("error", 0),
     }
+
+
+EXPORT_COLUMNS = [
+    "uuid", "cert_hash", "sample_type", "depth_m", "gps_lat", "gps_lon",
+    "position_source", "timestamp_utc", "notes", "sync_status", "ipfs_cid",
+    "created_at",
+]
+
+
+def all_rows() -> list[sqlite3.Row]:
+    """Every sample, oldest first — used for CSV export."""
+    with _connect() as conn:
+        cur = conn.execute(
+            f"SELECT {', '.join(EXPORT_COLUMNS)} FROM samples ORDER BY id ASC"
+        )
+        return cur.fetchall()
+
+
+def backup_to(dst_path: str) -> None:
+    """Write a *consistent* snapshot of the DB via SQLite's backup API.
+
+    Safe to run while the app writes (WAL) — unlike a raw file copy, this can't
+    capture a half-written page. Used by the periodic backup worker.
+    """
+    src = sqlite3.connect(settings.db_path, timeout=30)
+    dst = sqlite3.connect(dst_path)
+    try:
+        with dst:
+            src.backup(dst)
+    finally:
+        src.close()
+        dst.close()
