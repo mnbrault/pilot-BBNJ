@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>OCP Polar Pod — Saisie échantillon</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Polar Pod</h1>
+      <p class="sub">Saisie d'échantillon · Tara Polaris</p>
+    </header>
+
+    <form id="sample-form" autocomplete="off">
+      <label>
+        Type d'échantillon
+        <input name="sample_type" list="sample-types" required
+               placeholder="ex. eau de surface, sédiment, plancton" />
+        <datalist id="sample-types">
+          <option value="Eau de surface"></option>
+          <option value="Eau de profondeur"></option>
+          <option value="Sédiment"></option>
+          <option value="Plancton"></option>
+          <option value="Glace / carotte"></option>
+          <option value="Biote"></option>
+        </datalist>
+      </label>
+
+      <label>
+        Profondeur (m)
+        <input name="depth_m" type="number" step="0.1" min="0" inputmode="decimal"
+               placeholder="optionnel" />
+      </label>
+
+      <label>
+        Notes
+        <textarea name="notes" rows="3" placeholder="observations libres…"></textarea>
+      </label>
+
+      <p class="hint">
+        📍 GPS et horodatage sont capturés automatiquement à l'enregistrement.
+      </p>
+
+      <button type="submit" id="submit-btn">Enregistrer l'échantillon</button>
+    </form>
+
+    <section id="result" class="result hidden" aria-live="polite"></section>
+
+    <footer>
+      <a href="#" id="stats-link">Voir le suivi</a>
+      <div id="stats" class="stats"></div>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# OCP Polar Pod — P0 dependencies
+fastapi>=0.110
+uvicorn[standard]>=0.27
+httpx>=0.27
+qrcode[pil]>=7.4
+
+# Label printer (ESC/POS). Optional at runtime — imported lazily.
+# The real printer model must be tested early; see README "Hardware".
+python-escpos>=3.0
